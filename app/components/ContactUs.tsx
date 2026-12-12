@@ -27,9 +27,8 @@ const courses = [
 
 const university = [
   "D. Y. Patil Vidyapeeth, Pune",
-  "Amity Univeristy",
+  "Amity University",
 ];
-
 
 const indianStates = [
   "Andhra Pradesh",
@@ -77,6 +76,7 @@ const ContactUs = () => {
     name: "",
     email: "",
     phone: "",
+    university: "",
     course: "",
     state: "",
     district: "",
@@ -135,7 +135,7 @@ const ContactUs = () => {
       className="py-16 bg-linear-to-br from-blue-600 to-blue-700 text-white"
     >
       <div className="container mx-auto px-4">
-        <div className="max-w-4xl mx-auto">
+        <div className="max-w-5xl mx-auto">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold mb-4">
               Confused about where to start from?
@@ -175,8 +175,7 @@ const ContactUs = () => {
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-6">
-                {/* Row 1 */}
-                <div className="grid md:grid-cols-2 gap-6">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                   <div>
                     <label className={labelClass}>Full Name *</label>
                     <Input
@@ -186,6 +185,7 @@ const ContactUs = () => {
                       onChange={(e) => handleChange("name", e.target.value)}
                     />
                   </div>
+
                   <div>
                     <label className={labelClass}>Email Address *</label>
                     <Input
@@ -196,10 +196,7 @@ const ContactUs = () => {
                       onChange={(e) => handleChange("email", e.target.value)}
                     />
                   </div>
-                </div>
 
-                {/* Row 2 */}
-                <div className="grid md:grid-cols-2 gap-6">
                   <div>
                     <label className={labelClass}>Phone Number *</label>
                     <Input
@@ -222,9 +219,9 @@ const ContactUs = () => {
                         <SelectValue placeholder="Select a University" />
                       </SelectTrigger>
                       <SelectContent>
-                        {university.map((c) => (
-                          <SelectItem key={c} value={c}>
-                            {c}
+                        {university.map((u) => (
+                          <SelectItem key={u} value={u}>
+                            {u}
                           </SelectItem>
                         ))}
                       </SelectContent>
@@ -249,10 +246,7 @@ const ContactUs = () => {
                       </SelectContent>
                     </Select>
                   </div>
-                </div>
 
-                {/* Row 3 */}
-                <div className="grid md:grid-cols-2 gap-6">
                   <div>
                     <label className={labelClass}>Select State *</label>
                     <Select
@@ -271,7 +265,8 @@ const ContactUs = () => {
                       </SelectContent>
                     </Select>
                   </div>
-                  <div>
+
+                  <div className="md:col-span-3">
                     <label className={labelClass}>District (Optional)</label>
                     <Input
                       placeholder="Enter your district"
