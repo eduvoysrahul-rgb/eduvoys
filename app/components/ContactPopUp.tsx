@@ -33,6 +33,11 @@ const courses = [
   "PG Program",
 ];
 
+const university = [
+  "D. Y. Patil Vidyapeeth, Pune",
+  "Amity University",
+];
+
 const indianStates = [
   "Andhra Pradesh",
   "Arunachal Pradesh",
@@ -81,6 +86,7 @@ const ContactFormContent = () => {
     name: "",
     email: "",
     phone: "",
+    university: "",
     course: "",
     state: "",
     district: "",
@@ -128,7 +134,7 @@ const ContactFormContent = () => {
           Already Submitted!
         </h4>
         <p className="text-gray-500 text-sm">
-          We've already received your enquiry. Our team will get in touch soon.
+          We&apos;ve already received your enquiry. Our team will get in touch soon.
         </p>
       </div>
     );
@@ -151,7 +157,7 @@ const ContactFormContent = () => {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div>
           <label className={labelClass}>Full Name *</label>
           <Input
@@ -161,6 +167,7 @@ const ContactFormContent = () => {
             onChange={(e) => handleChange("name", e.target.value)}
           />
         </div>
+
         <div>
           <label className={labelClass}>Email Address *</label>
           <Input
@@ -171,9 +178,7 @@ const ContactFormContent = () => {
             onChange={(e) => handleChange("email", e.target.value)}
           />
         </div>
-      </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label className={labelClass}>Phone Number *</label>
           <Input
@@ -185,6 +190,23 @@ const ContactFormContent = () => {
             onChange={(e) => handleChange("phone", e.target.value)}
           />
         </div>
+
+        <div>
+          <label className={labelClass}>Select University *</label>
+          <Select required onValueChange={(v) => handleChange("university", v)}>
+            <SelectTrigger className="w-full">
+              <SelectValue placeholder="Select a University" />
+            </SelectTrigger>
+            <SelectContent>
+              {university.map((u) => (
+                <SelectItem key={u} value={u}>
+                  {u}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+
         <div>
           <label className={labelClass}>Select Course *</label>
           <Select required onValueChange={(v) => handleChange("course", v)}>
@@ -200,9 +222,7 @@ const ContactFormContent = () => {
             </SelectContent>
           </Select>
         </div>
-      </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label className={labelClass}>Select State *</label>
           <Select required onValueChange={(v) => handleChange("state", v)}>
@@ -218,7 +238,8 @@ const ContactFormContent = () => {
             </SelectContent>
           </Select>
         </div>
-        <div>
+
+        <div className="md:col-span-3">
           <label className={labelClass}>District (Optional)</label>
           <Input
             placeholder="Enter your district"
