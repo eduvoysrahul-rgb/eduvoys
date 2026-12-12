@@ -2,23 +2,11 @@
 import React from "react";
 import Image from "next/image";
 import amity from "../../public/Amity University.webp";
-import chandigarh from "../../public/Chandigarh University.webp";
 import dpu from "../../public/DPU University.webp";
-import lpu from "../../public/LPU-Online.png";
-import manipal from "../../public/Manipal University.webp";
-import nmims from "../../public/NMIMS University.webp";
-import skkim from "../../public/Sikkim Manipal University.webp";
-import symbiosis from "../../public/Sysmbiosis University.webp";
 
 const partners = [
-  { src: amity, alt: "Amity University" },
-  { src: chandigarh, alt: "Chandigarh University" },
-  { src: dpu, alt: "DPU University" },
-  { src: lpu, alt: "LPU Online" },
-  { src: manipal, alt: "Manipal University" },
-  { src: nmims, alt: "NMIMS University" },
-  { src: skkim, alt: "Sikkim Manipal University" },
-  { src: symbiosis, alt: "Symbiosis University" },
+  { src: amity, alt: "Amity University" }, 
+  { src: dpu, alt: "DPU University" }, 
 ];
 
 const Acadmic = () => {
