@@ -25,6 +25,12 @@ const courses = [
   "PG Program",
 ];
 
+const university = [
+  "D. Y. Patil Vidyapeeth, Pune",
+  "Amity Univeristy",
+];
+
+
 const indianStates = [
   "Andhra Pradesh",
   "Arunachal Pradesh",
@@ -205,6 +211,26 @@ const ContactUs = () => {
                       onChange={(e) => handleChange("phone", e.target.value)}
                     />
                   </div>
+
+                  <div>
+                    <label className={labelClass}>Select University *</label>
+                    <Select
+                      required
+                      onValueChange={(v) => handleChange("university", v)}
+                    >
+                      <SelectTrigger className="w-full">
+                        <SelectValue placeholder="Select a University" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {courses.map((c) => (
+                          <SelectItem key={c} value={c}>
+                            {c}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
+
                   <div>
                     <label className={labelClass}>Select Course *</label>
                     <Select
