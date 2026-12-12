@@ -222,7 +222,7 @@ const ContactUs = () => {
                         <SelectValue placeholder="Select a University" />
                       </SelectTrigger>
                       <SelectContent>
-                        {courses.map((c) => (
+                        {university.map((c) => (
                           <SelectItem key={c} value={c}>
                             {c}
                           </SelectItem>
